@@ -1,0 +1,26 @@
+# Build artifacts
+bin/
+obj/
+publish/
+
+# IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Dependency directories
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temp files
+*.tmp
+*.temp
+
+# Log files
+*.log
+
+# Note: app.zip is NOT excluded - it's needed for deployment

@@ -1,0 +1,60 @@
+@page
+@model ExpenseManagement.Pages.ApprovalsModel
+@{
+    ViewData["Title"] = "Approvals";
+}
+
+<h2 class="mb-4">Pending Approvals</h2>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <p class="text-muted mb-4">Review and approve or reject submitted expenses.</p>
+        
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-uppercase small text-muted">Date</th>
+                        <th class="text-uppercase small text-muted">Employee</th>
+                        <th class="text-uppercase small text-muted">Category</th>
+                        <th class="text-uppercase small text-muted">Amount</th>
+                        <th class="text-uppercase small text-muted">Description</th>
+                        <th class="text-uppercase small text-muted">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var expense in Model.PendingExpenses)
+                    {
+                        <tr>
+                            <td>@expense.ExpenseDate.ToString("dd MMM yyyy")</td>
+                            <td>@expense.UserName</td>
+                            <td>@expense.CategoryName</td>
+                            <td>£@expense.AmountGBP.ToString("N2")</td>
+                            <td class="text-truncate" style="max-width: 200px;">@expense.Description</td>
+                            <td>
+                                <form method="post" class="d-inline">
+                                    <input type="hidden" name="expenseId" value="@expense.ExpenseId" />
+                                    <select name="reviewerId" class="form-select form-select-sm d-inline-block w-auto me-2" required>
+                                        <option value="">Reviewer</option>
+                                        @foreach (var manager in Model.Managers)
+                                        {
+                                            <option value="@manager.UserId">@manager.UserName</option>
+                                        }
+                                    </select>
+                                    <button type="submit" asp-page-handler="Approve" class="btn btn-sm btn-success me-1">Approve</button>
+                                    <button type="submit" asp-page-handler="Reject" class="btn btn-sm btn-danger">Reject</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.PendingExpenses.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">No pending approvals</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
